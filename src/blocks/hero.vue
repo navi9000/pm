@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue"
 import {
   ApartmentOutlined,
   ArrowLeftOutlined,
   ArrowRightOutlined,
   CheckOutlined,
-  ClockCircleOutlined,
   ExclamationCircleOutlined,
   TeamOutlined,
-} from '@ant-design/icons-vue'
+} from "@ant-design/icons-vue"
 
 const showRecommendation = ref(false)
 </script>
@@ -27,7 +26,11 @@ const showRecommendation = ref(false)
     </header>
 
     <Transition name="scene" mode="out-in">
-      <main v-if="!showRecommendation" key="analytics" class="stage">
+      <main
+        v-if="!showRecommendation"
+        key="analytics"
+        class="stage analytics-stage"
+      >
         <section class="story-panel">
           <div class="story-kicker">
             <span>01</span>
@@ -36,14 +39,16 @@ const showRecommendation = ref(false)
           </div>
 
           <h1>
-            Аналитика<br />
-            <span>потока и расчет штата</span>
+            Аналитика потока<br />
+            <span>и расчет штата</span>
           </h1>
-          <p class="story-description">Две проблемы, которые стоят клиентов.</p>
+          <p class="story-description">
+            Две актуальные проблемы, приводящие к потере клиентов.
+          </p>
 
           <div class="issue-heading">
             <ExclamationCircleOutlined />
-            <span>ПРОБЛЕМЫ ДЛЯ РЕШЕНИЯ</span>
+            <span>ПРОБЛЕМЫ</span>
             <span class="issue-count">02</span>
           </div>
           <div class="issue-list">
@@ -75,63 +80,6 @@ const showRecommendation = ref(false)
             <ArrowRightOutlined />
           </a-button>
         </section>
-
-        <aside class="insight-panel" aria-label="Проблемы в воронке контактов">
-          <div class="panel-topline">
-            <span>Воронка конверсии</span>
-            <a-tag class="current-tag">2 ПРОБЛЕМЫ</a-tag>
-          </div>
-
-          <div class="conversion-head">
-            <span>Диалог</span>
-            <span class="conversion-arrow" aria-hidden="true">→</span>
-            <span>заказ</span>
-          </div>
-
-          <div class="conversion-flow">
-            <div class="flow-row">
-              <div class="flow-label">
-                <span>Начинают диалог</span>
-                <strong>64<small>%</small></strong>
-              </div>
-              <a-progress
-                :percent="64"
-                :show-info="false"
-                :stroke-width="7"
-                stroke-color="#d5ef66"
-                trail-color="#e6e8df"
-              />
-            </div>
-            <div class="flow-connector">
-              <span></span>
-              <span>−46 п.п.</span>
-              <span></span>
-            </div>
-            <div class="flow-row">
-              <div class="flow-label">
-                <span>Оформляют заказ</span>
-                <strong>18<small>%</small></strong>
-              </div>
-              <a-progress
-                :percent="18"
-                :show-info="false"
-                :stroke-width="7"
-                stroke-color="#f28a63"
-                trail-color="#e6e8df"
-              />
-            </div>
-          </div>
-
-          <div class="response-card">
-            <div class="response-icon"><ClockCircleOutlined /></div>
-            <div class="response-copy">
-              <span>Медиана первого касания</span>
-              <strong>8 <small>ч</small> 40 <small>мин</small></strong>
-            </div>
-            <span class="response-note">долго</span>
-          </div>
-
-        </aside>
       </main>
 
       <main v-else key="recommendation" class="stage recommendation-stage">
@@ -187,7 +135,9 @@ const showRecommendation = ref(false)
                 <strong>Измерить нагрузку</strong>
                 <span>Объем обращений и скорость ответа</span>
               </div>
-              <span class="plan-status plan-status-done"><CheckOutlined /></span>
+              <span class="plan-status plan-status-done"
+                ><CheckOutlined
+              /></span>
             </div>
             <div class="plan-item plan-item-active">
               <span class="plan-number">02</span>
@@ -310,6 +260,15 @@ const showRecommendation = ref(false)
   border-radius: 19px;
   background: var(--ink);
   box-shadow: 0 24px 70px rgba(34, 43, 37, 0.13);
+}
+
+.stage.analytics-stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.analytics-stage .story-panel {
+  width: min(100%, 1080px);
+  justify-self: center;
 }
 
 .story-panel {
@@ -493,139 +452,6 @@ h1 span {
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.1em;
-}
-
-.conversion-head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: clamp(24px, 4vh, 42px);
-  font-size: clamp(22px, 2.4vw, 30px);
-  font-weight: 620;
-  letter-spacing: -0.065em;
-  line-height: 1.06;
-}
-
-.conversion-head span:last-child {
-  color: #8d9589;
-}
-
-.conversion-head .conversion-arrow {
-  color: #d06f50;
-  font-size: 0.7em;
-}
-
-.conversion-flow {
-  position: relative;
-  z-index: 1;
-  margin-top: 18px;
-}
-
-.flow-row {
-  display: grid;
-  gap: 9px;
-}
-
-.flow-label {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  color: #606b61;
-  font-size: 10px;
-}
-
-.flow-label strong {
-  color: var(--ink);
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.06em;
-}
-
-.flow-label small {
-  margin-left: 1px;
-  font-size: 12px;
-}
-
-.flow-row :deep(.ant-progress) {
-  line-height: 1;
-}
-
-.flow-row :deep(.ant-progress-inner) {
-  background: #e6e8df;
-}
-
-.flow-connector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0;
-  color: #d06f50;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.flow-connector span:first-child,
-.flow-connector span:last-child {
-  width: 22px;
-  height: 1px;
-  background: #d8d8cf;
-}
-
-.response-card {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: clamp(18px, 3vh, 30px);
-  padding: 15px 0;
-  border-top: 1px solid #d9ddd3;
-  border-bottom: 1px solid #d9ddd3;
-}
-
-.response-icon {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  flex: 0 0 35px;
-  place-items: center;
-  border-radius: 50%;
-  color: #45533e;
-  background: #e1e8d2;
-  font-size: 15px;
-}
-
-.response-copy {
-  display: grid;
-  flex: 1;
-  gap: 4px;
-}
-
-.response-copy > span {
-  color: #778077;
-  font-size: 9px;
-}
-
-.response-copy strong {
-  font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-}
-
-.response-copy small {
-  color: #7c857a;
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.response-note {
-  align-self: flex-end;
-  padding-bottom: 2px;
-  color: #d06f50;
-  font-size: 9px;
-  font-weight: 700;
 }
 
 .plan-footer {
@@ -913,18 +739,12 @@ h1 span {
     margin-top: 14px;
   }
 
-  .conversion-head,
   .plan-heading {
     margin-top: 26px;
     font-size: 27px;
   }
 
-  .conversion-flow,
   .plan-list {
-    margin-top: 18px;
-  }
-
-  .response-card {
     margin-top: 18px;
   }
 
@@ -1025,28 +845,13 @@ h1 span {
     padding: 18px 25px 14px;
   }
 
-  .conversion-head,
   .plan-heading {
     margin-top: 20px;
     font-size: 25px;
   }
 
-  .conversion-flow,
   .plan-list {
     margin-top: 15px;
-  }
-
-  .flow-row {
-    gap: 6px;
-  }
-
-  .flow-connector {
-    margin: 7px 0;
-  }
-
-  .response-card {
-    margin-top: 15px;
-    padding: 9px 0;
   }
 
   .plan-footer {
@@ -1073,16 +878,11 @@ h1 span {
   }
 
   .issue-list {
-    padding-top: 4px;
+    margin-top: 4px;
   }
 
-  .conversion-head,
   .plan-heading {
     margin-top: 10px;
-  }
-
-  .response-card {
-    margin-top: 9px;
   }
 }
 
