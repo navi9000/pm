@@ -6,10 +6,23 @@ import {
   ArrowRightOutlined,
   CheckOutlined,
   ExclamationCircleOutlined,
-  TeamOutlined,
 } from "@ant-design/icons-vue"
+import AuditBlock from "./АудитТекущейКоманды.vue"
+import ConversionBlock from "./ВоронкаКонверсии.vue"
+import DynamicsBlock from "./ДинамикаПотока.vue"
+import StaffingBlock from "./КалькуляторШтата.vue"
 
 const showRecommendation = ref(false)
+const activeBlock = ref<"dynamics" | "audit" | "conversion" | "staffing" | null>(
+  null,
+)
+
+const blockComponents = {
+  dynamics: DynamicsBlock,
+  audit: AuditBlock,
+  conversion: ConversionBlock,
+  staffing: StaffingBlock,
+}
 </script>
 
 <template>
@@ -26,8 +39,15 @@ const showRecommendation = ref(false)
     </header>
 
     <Transition name="scene" mode="out-in">
+      <component
+        v-if="activeBlock"
+        :is="blockComponents[activeBlock]"
+        :key="activeBlock"
+        @back="activeBlock = null"
+      />
+
       <main
-        v-if="!showRecommendation"
+        v-else-if="!showRecommendation"
         key="analytics"
         class="stage analytics-stage"
       >
@@ -117,50 +137,51 @@ const showRecommendation = ref(false)
           </a-button>
         </section>
 
-        <aside class="insight-panel plan-panel" aria-label="План перехода">
+        <aside class="insight-panel block-nav-panel" aria-label="Блоки аналитики">
           <div class="panel-topline">
-            <span>От потока к команде</span>
-            <a-tag class="current-tag">3 ШАГА</a-tag>
+            <span>Блоки аналитики</span>
+            <a-tag class="current-tag">4 БЛОКА</a-tag>
           </div>
 
-          <div class="plan-heading">
-            <span>Не нанимать наугад.</span>
-            <strong>Сначала — система.</strong>
-          </div>
-
-          <div class="plan-list">
-            <div class="plan-item">
-              <span class="plan-number">01</span>
-              <div>
-                <strong>Измерить нагрузку</strong>
-                <span>Объем обращений и скорость ответа</span>
-              </div>
-              <span class="plan-status plan-status-done"
-                ><CheckOutlined
-              /></span>
-            </div>
-            <div class="plan-item plan-item-active">
-              <span class="plan-number">02</span>
-              <div>
-                <strong>Рассчитать штат</strong>
-                <span>Люди под реальный поток, не на глаз</span>
-              </div>
-              <span class="plan-status">СЕЙЧАС</span>
-            </div>
-            <div class="plan-item">
-              <span class="plan-number">03</span>
-              <div>
-                <strong>Запустить процессы</strong>
-                <span>Единый стандарт работы с клиентом</span>
-              </div>
-              <span class="plan-status plan-status-later">ДАЛЬШЕ</span>
-            </div>
-          </div>
-
-          <div class="plan-footer">
-            <TeamOutlined />
-            <span>Своя команда. Свой темп.</span>
-          </div>
+          <h2 class="block-nav-title">Выберите раздел</h2>
+          <nav class="block-links" aria-label="Разделы аналитики">
+            <a
+              href="#dynamics"
+              class="block-link"
+              @click.prevent="activeBlock = 'dynamics'"
+            >
+              <span class="block-link-index">01</span>
+              <strong>Динамика потока</strong>
+              <ArrowRightOutlined />
+            </a>
+            <a
+              href="#team-audit"
+              class="block-link"
+              @click.prevent="activeBlock = 'audit'"
+            >
+              <span class="block-link-index">02</span>
+              <strong>Аудит текущей команды</strong>
+              <ArrowRightOutlined />
+            </a>
+            <a
+              href="#conversion-funnel"
+              class="block-link"
+              @click.prevent="activeBlock = 'conversion'"
+            >
+              <span class="block-link-index">03</span>
+              <strong>Воронка конверсии</strong>
+              <ArrowRightOutlined />
+            </a>
+            <a
+              href="#staffing-calculator"
+              class="block-link"
+              @click.prevent="activeBlock = 'staffing'"
+            >
+              <span class="block-link-index">04</span>
+              <strong>Калькулятор штата</strong>
+              <ArrowRightOutlined />
+            </a>
+          </nav>
           <div class="panel-orbit" aria-hidden="true"></div>
         </aside>
       </main>
@@ -454,23 +475,6 @@ h1 span {
   letter-spacing: 0.1em;
 }
 
-.plan-footer {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 22px;
-  color: #7e887d;
-  font-size: 9px;
-}
-
-.plan-footer .anticon {
-  color: #79875f;
-  font-size: 13px;
-}
-
 .panel-orbit {
   position: absolute;
   right: -155px;
@@ -554,89 +558,64 @@ h1 span {
   background: transparent;
 }
 
-.plan-heading {
+.block-nav-title {
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: 3px;
-  margin-top: clamp(32px, 7vh, 66px);
-  font-size: clamp(22px, 2.7vw, 34px);
+  margin: clamp(24px, 5vh, 44px) 0 0;
+  color: var(--ink);
+  font-size: clamp(22px, 2.3vw, 29px);
   font-weight: 620;
   letter-spacing: -0.065em;
-  line-height: 1.06;
+  line-height: 1.1;
 }
 
-.plan-heading span {
-  color: #8d9589;
-}
-
-.plan-list {
+.block-links {
   position: relative;
   z-index: 1;
   display: grid;
-  margin-top: 24px;
+  width: 100%;
+  margin-top: 18px;
 }
 
-.plan-item {
+.block-link {
   display: grid;
-  min-height: 75px;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
+  min-height: 58px;
+  grid-template-columns: 28px minmax(0, 1fr) 18px;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   border-top: 1px solid #d9ddd3;
+  color: #2b352d;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    padding 150ms ease;
 }
 
-.plan-number {
+.block-link:last-child {
+  border-bottom: 1px solid #d9ddd3;
+}
+
+.block-link:hover {
+  padding-right: 4px;
+  padding-left: 4px;
+  color: #62772f;
+}
+
+.block-link-index {
   color: #91998c;
   font-size: 9px;
   font-weight: 700;
 }
 
-.plan-item > div {
-  display: grid;
-  gap: 5px;
-}
-
-.plan-item strong {
+.block-link strong {
   color: #2b352d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
-.plan-item > div span {
-  color: #788177;
-  font-size: 9px;
-}
-
-.plan-status {
-  color: #606a58;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.plan-status-done {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border-radius: 50%;
-  color: #3d4a36;
-  background: #dfe8cf;
-  font-size: 9px;
-}
-
-.plan-item-active .plan-number,
-.plan-item-active .plan-status {
+.block-link .anticon {
   color: #687b35;
-}
-
-.plan-status-later {
-  color: #92998e;
-}
-
-.plan-footer {
-  border-top: 1px solid #d9ddd3;
+  font-size: 12px;
 }
 
 .back-button :deep(.anticon) {
@@ -713,7 +692,7 @@ h1 span {
     min-height: 450px;
   }
 
-  .plan-panel {
+  .block-nav-panel {
     min-height: 390px;
   }
 
@@ -739,17 +718,13 @@ h1 span {
     margin-top: 14px;
   }
 
-  .plan-heading {
+  .block-nav-title {
     margin-top: 26px;
-    font-size: 27px;
+    font-size: 25px;
   }
 
-  .plan-list {
+  .block-links {
     margin-top: 18px;
-  }
-
-  .plan-item {
-    min-height: 64px;
   }
 
   .page-footer {
@@ -774,8 +749,8 @@ h1 span {
     min-height: 380px;
   }
 
-  .plan-item {
-    min-height: 70px;
+  .block-nav-panel {
+    min-height: 360px;
   }
 }
 
@@ -845,21 +820,13 @@ h1 span {
     padding: 18px 25px 14px;
   }
 
-  .plan-heading {
-    margin-top: 20px;
-    font-size: 25px;
-  }
-
-  .plan-list {
+  .block-nav-title,
+  .block-links {
     margin-top: 15px;
   }
 
-  .plan-footer {
-    display: none;
-  }
-
-  .plan-item {
-    min-height: 58px;
+  .block-link {
+    min-height: 52px;
   }
 
   .recommendation-callout {
@@ -881,7 +848,7 @@ h1 span {
     margin-top: 4px;
   }
 
-  .plan-heading {
+  .block-nav-title {
     margin-top: 10px;
   }
 }
