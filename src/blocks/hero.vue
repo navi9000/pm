@@ -6,6 +6,7 @@ import {
   ArrowRightOutlined,
   CheckOutlined,
   ClockCircleOutlined,
+  ExclamationCircleOutlined,
   TeamOutlined,
 } from '@ant-design/icons-vue'
 
@@ -38,27 +39,29 @@ const showRecommendation = ref(false)
             Аналитика<br />
             <span>потока и расчет штата</span>
           </h1>
-          <p class="story-description">
-            Теплый контакт не должен ждать. Посмотрите, где теряется время
-            между первым касанием и заказом.
-          </p>
+          <p class="story-description">Две проблемы, которые стоят клиентов.</p>
 
+          <div class="issue-heading">
+            <ExclamationCircleOutlined />
+            <span>ПРОБЛЕМЫ ДЛЯ РЕШЕНИЯ</span>
+            <span class="issue-count">02</span>
+          </div>
           <div class="issue-list">
             <article class="issue-item">
-              <span class="issue-index">A</span>
+              <span class="issue-indicator" aria-hidden="true"></span>
               <div class="issue-copy">
-                <span class="issue-label">Медиана первого касания</span>
-                <strong>8 часов 40 минут</strong>
+                <span class="issue-label">Первое касание</span>
+                <strong>8 ч 40 мин</strong>
               </div>
-              <ClockCircleOutlined class="issue-icon" />
+              <span class="issue-ratio">СЛИШКОМ ДОЛГО</span>
             </article>
             <article class="issue-item">
-              <span class="issue-index">B</span>
+              <span class="issue-indicator" aria-hidden="true"></span>
               <div class="issue-copy">
-                <span class="issue-label">64% теплых контактов сами начинают диалог</span>
-                <strong>но только 18% оформляют заказ</strong>
+                <span class="issue-label">Теплые контакты: диалог → заказ</span>
+                <strong>64% → 18%</strong>
               </div>
-              <span class="issue-ratio">−46 п.п.</span>
+              <span class="issue-ratio">НИЗКАЯ КОНВЕРСИЯ</span>
             </article>
           </div>
 
@@ -71,18 +74,18 @@ const showRecommendation = ref(false)
             Показать рекомендацию
             <ArrowRightOutlined />
           </a-button>
-          <span class="button-hint">ОДИН ШАГ К СВОЕЙ КОМАНДЕ</span>
         </section>
 
-        <aside class="insight-panel" aria-label="Воронка контактов">
+        <aside class="insight-panel" aria-label="Проблемы в воронке контактов">
           <div class="panel-topline">
-            <span>Воронка теплых контактов</span>
-            <a-tag class="current-tag">СЕЙЧАС</a-tag>
+            <span>Воронка конверсии</span>
+            <a-tag class="current-tag">2 ПРОБЛЕМЫ</a-tag>
           </div>
 
           <div class="conversion-head">
-            <span>Интерес есть.</span>
-            <span>Покупка теряется.</span>
+            <span>Диалог</span>
+            <span class="conversion-arrow" aria-hidden="true">→</span>
+            <span>заказ</span>
           </div>
 
           <div class="conversion-flow">
@@ -128,11 +131,6 @@ const showRecommendation = ref(false)
             <span class="response-note">долго</span>
           </div>
 
-          <div class="panel-foot">
-            <TeamOutlined />
-            <span>Больше контроля над каждым контактом</span>
-          </div>
-          <div class="panel-orbit" aria-hidden="true"></div>
         </aside>
       </main>
 
@@ -319,8 +317,12 @@ const showRecommendation = ref(false)
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(30px, 5vw, 72px);
+  padding: clamp(26px, 4vw, 54px);
   color: #f5f4ed;
+}
+
+.stage:not(.recommendation-stage) .story-panel {
+  justify-content: center;
 }
 
 .story-kicker {
@@ -345,9 +347,9 @@ const showRecommendation = ref(false)
 }
 
 h1 {
-  margin: clamp(28px, 5vh, 52px) 0 0;
+  margin: clamp(22px, 4vh, 40px) 0 0;
   color: #f5f4ed;
-  font-size: clamp(46px, 5.2vw, 72px);
+  font-size: clamp(42px, 4.6vw, 64px);
   font-weight: 640;
   letter-spacing: -0.075em;
   line-height: 0.98;
@@ -358,34 +360,56 @@ h1 span {
 }
 
 .story-description {
-  max-width: 430px;
-  margin: 20px 0 0;
+  max-width: 390px;
+  margin: 12px 0 0;
   color: #aeb8af;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
 .issue-list {
   display: grid;
   width: 100%;
-  gap: 0;
-  margin-top: auto;
-  padding-top: 26px;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.issue-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(24px, 4vh, 42px);
+  color: #f28a63;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.issue-count {
+  margin-left: auto;
+  color: #a5b0a7;
+  font-variant-numeric: tabular-nums;
 }
 
 .issue-item {
   display: grid;
-  min-height: 67px;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
+  min-height: 54px;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  border-top: 1px solid rgba(223, 231, 218, 0.15);
+  gap: 10px;
+  padding: 0 11px;
+  border: 1px solid rgba(223, 231, 218, 0.13);
+  border-radius: 6px;
+  background: rgba(245, 244, 237, 0.035);
 }
 
-.issue-index {
-  color: #77847a;
-  font-size: 9px;
-  font-weight: 700;
+.issue-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f28a63;
+  box-shadow: 0 0 0 3px rgba(242, 138, 99, 0.12);
 }
 
 .issue-copy {
@@ -400,20 +424,17 @@ h1 span {
 
 .issue-copy strong {
   color: #f5f4ed;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.035em;
 }
 
-.issue-icon {
-  color: var(--lime);
-  font-size: 17px;
-}
-
 .issue-ratio {
   color: #f28a63;
-  font-size: 10px;
+  font-size: 7px;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .action-button.ant-btn {
@@ -421,7 +442,7 @@ h1 span {
   height: 46px;
   align-items: center;
   gap: 18px;
-  margin-top: 21px;
+  margin-top: 15px;
   padding: 0 18px;
   border: 0;
   border-radius: 7px;
@@ -437,14 +458,6 @@ h1 span {
   background: #e2f78c;
 }
 
-.button-hint {
-  margin-top: 10px;
-  color: #748078;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-}
-
 .insight-panel {
   position: relative;
   display: flex;
@@ -452,7 +465,7 @@ h1 span {
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  padding: clamp(28px, 4vw, 56px);
+  padding: clamp(24px, 3vw, 42px);
   color: var(--ink);
   background: var(--paper);
 }
@@ -475,8 +488,8 @@ h1 span {
   padding: 4px 8px;
   border: 0;
   border-radius: 4px;
-  color: #596449;
-  background: #e2e8d2;
+  color: #a34f36;
+  background: #f6ddd2;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -485,10 +498,11 @@ h1 span {
 .conversion-head {
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: 2px;
-  margin-top: clamp(32px, 7vh, 66px);
-  font-size: clamp(22px, 2.7vw, 34px);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: clamp(24px, 4vh, 42px);
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 620;
   letter-spacing: -0.065em;
   line-height: 1.06;
@@ -498,10 +512,15 @@ h1 span {
   color: #8d9589;
 }
 
+.conversion-head .conversion-arrow {
+  color: #d06f50;
+  font-size: 0.7em;
+}
+
 .conversion-flow {
   position: relative;
   z-index: 1;
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 .flow-row {
@@ -560,7 +579,7 @@ h1 span {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: clamp(24px, 5vh, 44px);
+  margin-top: clamp(18px, 3vh, 30px);
   padding: 15px 0;
   border-top: 1px solid #d9ddd3;
   border-bottom: 1px solid #d9ddd3;
@@ -609,7 +628,6 @@ h1 span {
   font-weight: 700;
 }
 
-.panel-foot,
 .plan-footer {
   position: relative;
   z-index: 1;
@@ -622,7 +640,6 @@ h1 span {
   font-size: 9px;
 }
 
-.panel-foot .anticon,
 .plan-footer .anticon {
   color: #79875f;
   font-size: 13px;
@@ -884,11 +901,11 @@ h1 span {
   }
 
   .issue-list {
-    padding-top: 17px;
+    margin-top: 7px;
   }
 
   .issue-item {
-    min-height: 56px;
+    min-height: 52px;
   }
 
   .action-button.ant-btn {
@@ -908,11 +925,7 @@ h1 span {
   }
 
   .response-card {
-    margin-top: 22px;
-  }
-
-  .panel-foot {
-    display: none;
+    margin-top: 18px;
   }
 
   .plan-item {
@@ -934,11 +947,11 @@ h1 span {
   }
 
   .story-panel {
-    min-height: 500px;
+    min-height: 430px;
   }
 
   .insight-panel {
-    min-height: 420px;
+    min-height: 380px;
   }
 
   .plan-item {
@@ -985,12 +998,12 @@ h1 span {
   }
 
   .issue-list {
-    padding-top: 10px;
+    margin-top: 6px;
   }
 
   .issue-item {
-    min-height: 48px;
-    grid-template-columns: 22px minmax(0, 1fr) auto;
+    min-height: 46px;
+    grid-template-columns: 8px minmax(0, 1fr) auto;
     gap: 8px;
   }
 
@@ -1005,11 +1018,6 @@ h1 span {
   .action-button.ant-btn {
     height: 38px;
     margin-top: 11px;
-  }
-
-  .button-hint {
-    margin-top: 6px;
-    font-size: 7px;
   }
 
   .insight-panel {
@@ -1041,7 +1049,6 @@ h1 span {
     padding: 9px 0;
   }
 
-  .panel-foot,
   .plan-footer {
     display: none;
   }
@@ -1061,8 +1068,7 @@ h1 span {
 }
 
 @media (max-height: 460px) and (min-width: 701px) {
-  .story-description,
-  .button-hint {
+  .story-description {
     display: none;
   }
 
