@@ -7,10 +7,10 @@ import {
   CheckOutlined,
   ExclamationCircleOutlined,
 } from "@ant-design/icons-vue"
-import AuditBlock from "./АудитТекущейКоманды.vue"
-import ConversionBlock from "./ВоронкаКонверсии.vue"
-import DynamicsBlock from "./ДинамикаПотока.vue"
-import StaffingBlock from "./КалькуляторШтата.vue"
+import AuditBlock from "./team-audit.vue"
+import ConversionBlock from "./conversion-funnel.vue"
+import DynamicsBlock from "./flow-dynamics.vue"
+import StaffingBlock from "./staffing-calculator.vue"
 
 const showRecommendation = ref(false)
 const activeBlock = ref<"dynamics" | "audit" | "conversion" | "staffing" | null>(

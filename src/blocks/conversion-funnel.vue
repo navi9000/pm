@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BlankBlock from "./BlankBlock.vue"
+import BlankBlock from "./blank-block.vue"
 
 const emit = defineEmits<{ back: [] }>()
 </script>
