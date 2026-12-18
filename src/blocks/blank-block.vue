@@ -14,6 +14,7 @@ const emit = defineEmits<{ back: [] }>()
         К разделам
       </a-button>
     </header>
+    <slot />
   </main>
 </template>
 
@@ -22,6 +23,7 @@ const emit = defineEmits<{ back: [] }>()
   display: flex;
   min-height: 0;
   flex: 1;
+  flex-direction: column;
   align-items: flex-start;
   padding: clamp(24px, 4vw, 48px);
   border-radius: 19px;
