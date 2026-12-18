@@ -115,6 +115,14 @@ const emit = defineEmits<{ back: [] }>()
             <strong>{{ formatPercent(requestRatio) }}</strong>
           </article>
         </div>
+
+        <aside class="bottleneck-callout" aria-label="Узкое место потока">
+          <span class="bottleneck-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="bottleneck-label">УЗКОЕ МЕСТО</span>
+            <p><strong>64%</strong> контактов приходят с 18:30 до 22:30</p>
+          </div>
+        </aside>
       </section>
     </div>
   </BlankBlock>
@@ -307,6 +315,52 @@ const emit = defineEmits<{ back: [] }>()
   letter-spacing: -0.05em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.bottleneck-callout {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 11px 14px;
+  border: 1px solid rgba(242, 138, 99, 0.36);
+  border-radius: 8px;
+  background: rgba(242, 138, 99, 0.11);
+}
+
+.bottleneck-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #1d2724;
+  background: #f28a63;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.bottleneck-label {
+  color: #f28a63;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.bottleneck-callout p {
+  margin: 4px 0 0;
+  color: #f5f4ed;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.bottleneck-callout strong {
+  color: #f28a63;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 @media (max-width: 700px) {
